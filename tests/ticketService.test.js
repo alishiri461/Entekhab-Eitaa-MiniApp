@@ -176,11 +176,11 @@ test("rejects ticket objects without the canonical ticket_id, title, and status 
   await assert.rejects(listTickets(), TicketContractError);
 });
 
-test("clears the in-memory session only for explicit user-token authentication failures", async () => {
+test("clears the in-memory session for the Gateway UNAUTHENTICATED contract", async () => {
   globalThis.fetch = async (url) => {
     if (url.endsWith("/api/v1/identity/otp/verify")) return authResponse();
     return new Response(JSON.stringify({
-      error: { code: "AUTHENTICATION_FAILED", message: "Authentication failed.", retryable: false },
+      error: { code: "UNAUTHENTICATED", message: "Authentication failed.", retryable: false },
     }), { status: 401 });
   };
 
