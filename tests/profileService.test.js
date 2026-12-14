@@ -108,7 +108,7 @@ test("clears the in-memory session when Gateway reports an invalid user token", 
   globalThis.fetch = async (url) => {
     if (url.endsWith("/api/v1/identity/otp/verify")) return authResponse();
     return new Response(JSON.stringify({
-      error: { code: "AUTHENTICATION_FAILED", message: "Authentication failed.", retryable: false },
+      error: { code: "UNAUTHENTICATED", message: "Authentication with the backend failed.", retryable: false },
     }), { status: 401 });
   };
 
