@@ -73,7 +73,7 @@ export async function getCurrentUserProfile() {
     const authenticationFailure =
       error instanceof GatewayRequestError &&
       error.status === 401 &&
-      ["AUTHENTICATION_FAILED", "AUTHENTICATION_REQUIRED"].includes(error.details?.code);
+      ["AUTHENTICATION_FAILED", "AUTHENTICATION_REQUIRED", "UNAUTHENTICATED"].includes(error.details?.code);
 
     if (authenticationFailure) {
       clearAuthSession();
